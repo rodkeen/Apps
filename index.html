@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#421f57">
+  <meta name="description" content="Browse software for Windows, macOS, and Android on RODKEEN APPS and open its listing on FileCR.">
+  <title>RODKEEN APPS · Software Directory</title>
+  <link rel="icon" href="./assets/rodkeen-logo.png" type="image/png" sizes="128x128">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./catalog.js"></script>
+  <script defer src="./windows-catalog.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#software">Skip to software</a>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="wordmark" href="#top" aria-label="RODKEEN APPS home">
+        <img src="./assets/rodkeen-logo.png" width="38" height="38" alt="">
+        <span>RODKEEN APPS</span>
+      </a>
+      <nav class="header-nav" aria-label="Main navigation">
+        <a href="#software" data-nav="all" aria-current="true">Apps</a>
+        <a class="platform-nav" href="#software" data-nav="Windows">Windows</a>
+        <a class="platform-nav" href="#software" data-nav="macOS">macOS</a>
+        <a class="platform-nav" href="#software" data-nav="Android">Android</a>
+        <a href="./vfx.html">VFX</a>
+        <a href="./templates.html">Templates</a>
+        <a href="./games.html">Games</a>
+        <a href="./courses.html">Video Courses</a>
+      </nav>
+      <a class="source-link" href="https://filecr.com/home/" target="_blank" rel="noopener noreferrer" aria-label="For More! Visit FileCR in a new tab"><span data-icon="external"></span> <span>For More!</span></a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-artwork" src="./assets/rodkeen-artwork.webp" width="720" height="720" alt="" fetchpriority="high">
+      <div class="hero-content">
+        <h1 id="hero-title">Find the right<br><em>software.</em></h1>
+        <p>Discover apps and utilities for Windows, macOS, and Android. Open the one you need on FileCR.</p>
+        <form class="search" id="search-form" role="search">
+          <label class="visually-hidden" for="search">Search software</label>
+          <span data-icon="search"></span>
+          <input id="search" name="q" type="search" placeholder="Search apps, tools, and utilities…" autocomplete="off">
+          <kbd id="search-shortcut" aria-hidden="true">Ctrl K</kbd>
+          <button class="search-clear" type="button" aria-label="Clear search" hidden><span data-icon="x"></span></button>
+        </form>
+      </div>
+    </section>
+
+    <section class="library" id="software" aria-labelledby="library-title">
+      <div class="library-heading">
+        <div>
+          <h2 id="library-title">Explore software</h2>
+          <p id="result-count" role="status" aria-live="polite"></p>
+        </div>
+        <label class="sort-field">
+          <span>Sort by</span>
+          <span class="select-wrap">
+            <select id="sort">
+              <option value="featured">Featured</option>
+              <option value="name">Name A to Z</option>
+              <option value="name-desc">Name Z to A</option>
+            </select>
+            <span data-icon="chevron"></span>
+          </span>
+        </label>
+      </div>
+
+      <div class="library-layout">
+        <aside class="category-panel" aria-label="Category filter">
+          <h3>Categories</h3>
+          <div class="categories" id="categories"></div>
+        </aside>
+        <div class="results">
+          <div class="platforms" id="platforms" role="group" aria-label="Filter by platform"></div>
+          <div class="app-grid" id="app-grid"></div>
+          <div class="empty" id="empty" hidden>
+            <span class="empty-icon" data-icon="search"></span>
+            <h3>No apps found</h3>
+            <p>Try another search or reset your filters.</p>
+            <button type="button" class="secondary-button" id="reset">Reset filters</button>
+          </div>
+          <noscript><p>Enable JavaScript to browse the directory. <a href="https://filecr.com/home/">Browse on FileCR</a>.</p></noscript>
+          <button type="button" class="secondary-button" id="show-more" hidden>Show more apps</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="wordmark" href="#top"><img src="./assets/rodkeen-logo.png" width="28" height="28" alt=""><span>RODKEEN APPS</span></a>
+      <p>© 2026 RODKEEN APPS. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <template id="app-card">
+    <article class="app-card">
+      <div class="app-header">
+        <div class="app-icon"><span aria-hidden="true"></span></div>
+        <div class="app-title"><h3></h3><p></p></div>
+      </div>
+      <p class="app-description"></p>
+      <div class="app-footer">
+        <span class="platform-label"></span>
+        <a class="download" target="_blank" rel="noopener noreferrer"><span data-icon="download"></span> Download</a>
+      </div>
+    </article>
+  </template>
+</body>
+</html>
